@@ -14,10 +14,12 @@ export async function Footer() {
           <p className="max-w-xs text-sm text-stone">{s.tagline}</p>
         </div>
         <div>
-          <p className="eyebrow mb-4">Boutique</p>
+          <p className="eyebrow mb-4">Nos jus</p>
           <ul className="space-y-2 text-sm">
             <li><Link href="/boutique">Tous nos jus</Link></li>
-            <li><Link href="/boutique?nouveau=1">Nouveautés</Link></li>
+            <li><Link href="/categorie/classiques">Classiques</Link></li>
+            <li><Link href="/categorie/fruites">Fruités</Link></li>
+            <li><Link href="/categorie/cocktails">Cocktails</Link></li>
           </ul>
         </div>
         <div>
@@ -26,7 +28,7 @@ export async function Footer() {
             <li><Link href="/livraison-retours">Livraison et retrait</Link></li>
             <li><Link href="/contact">Contact</Link></li>
             <li><Link href="/compte">Mon compte</Link></li>
-            <li><Link href="/a-propos">À propos</Link></li>
+            <li><Link href="/a-propos">Notre histoire</Link></li>
           </ul>
         </div>
         <div>

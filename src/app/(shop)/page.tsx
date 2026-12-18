@@ -146,7 +146,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Row eyebrow="Toute la gamme" title="Trouvez votre parfum" href="/boutique" items={all.items} />
+      <Row eyebrow="Toute la gamme" title="Trouvez votre parfum" href="/boutique" items={[...all.items].sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.id - b.id)} />
 
       <section className="container-page mt-28">
         <div className="text-center">

@@ -108,7 +108,17 @@ export async function getFacets() {
 }
 
 const SIZE_ORDER = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "TU"];
+/** Volume en millilitres d'un format comme « 25 cl », « 1 L » ou « 500 ml », sinon null. */
+function volumeMl(s: string) {
+  const m = s.trim().toLowerCase().replace(",", ".").match(/^(\d+(?:\.\d+)?)\s*(ml|cl|l|litres?)$/);
+  if (!m) return null;
+  const n = parseFloat(m[1]);
+  return m[2] === "ml" ? n : m[2] === "cl" ? n * 10 : n * 1000;
+}
+
 export function sortSizes(a: string, b: string) {
+  const va = volumeMl(a), vb = volumeMl(b);
+  if (va !== null && vb !== null) return va - vb;
   const ia = SIZE_ORDER.indexOf(a.toUpperCase());
   const ib = SIZE_ORDER.indexOf(b.toUpperCase());
   if (ia !== -1 && ib !== -1) return ia - ib;

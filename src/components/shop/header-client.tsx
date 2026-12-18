@@ -67,7 +67,6 @@ export function HeaderClient({ categories, announcement }: { categories: { name:
             <nav className="flex flex-col gap-1 font-serif text-2xl" onClick={() => setMenu(false)}>
               <Link href="/boutique" className="py-2">Tous nos jus</Link>
               {categories.map((c) => <Link key={c.slug} href={`/categorie/${c.slug}`} className="py-2">{c.name}</Link>)}
-              <Link href="/boutique?nouveau=1" className="py-2">Nouveautés</Link>
               <Link href="/a-propos" className="py-2">Notre histoire</Link>
             </nav>
             <div className="mt-auto flex flex-col gap-3 border-t border-line pt-6 text-sm" onClick={() => setMenu(false)}>
