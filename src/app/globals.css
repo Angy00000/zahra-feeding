@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/manrope";
+
+/*
+ * Charte Zahra's Feeding, reprise du logo : vert profond et vert frais sur fond blanc.
+ */
+@theme {
+  --color-sand: #eef6e7;
+  --color-cream: #fcfdf9;
+  --color-ink: #0c3a15;
+  --color-stone: #66766a;
+  --color-line: #dbe7d2;
+  --color-accent: #2c8a16;
+  --color-accent-dark: #075f07;
+  --color-leaf: #7cc823;
+  --color-forest: #063f0d;
+  --color-success: #2c8a16;
+  --color-danger: #b3261e;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+@utility btn-primary {
+    @apply btn bg-ink text-cream hover:bg-accent;
+  }
+
+@utility btn-accent {
+    @apply btn bg-accent text-cream hover:bg-accent-dark;
+  }
+
+@utility btn-outline {
+    @apply btn border border-ink text-ink hover:bg-ink hover:text-cream;
+  }
+
+@utility btn-ghost {
+    @apply btn px-3 text-ink hover:bg-sand;
+  }
+
+@utility field {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition focus:border-ink focus:ring-1 focus:ring-ink;
+  }
+
+@utility label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+@utility eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-stone;
+  }
+
+@utility container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+@utility card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.bg-grain {
+  background-image: radial-gradient(circle at 20% 20%, rgba(124, 200, 35, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(7, 95, 7, 0.14), transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(124, 200, 35, 0.12), transparent 55%);
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-floaty { animation: none; } }
