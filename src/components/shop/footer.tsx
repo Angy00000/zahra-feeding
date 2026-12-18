@@ -7,7 +7,7 @@ export async function Footer() {
   const s = await getSettings();
   const wa = whatsappLink(s.whatsapp);
   return (
-    <footer className="mt-24 border-t border-line bg-sand bg-grain">
+    <footer className="mt-24 border-t border-line bg-white">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3">
           <Logo size={120} />

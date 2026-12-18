@@ -94,18 +94,18 @@ export default async function TrackingPage({ params, searchParams }: { params: P
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex justify-between"><dt>Sous-total</dt><dd>{formatPrice(order.subtotal)}</dd></div>
           {order.discount ? <div className="flex justify-between"><dt>Remise{order.promoCode ? ` (${order.promoCode})` : ""}</dt><dd>-{formatPrice(order.discount)}</dd></div> : null}
-          <div className="flex justify-between"><dt>Livraison ({order.zoneName})</dt><dd>{formatPrice(order.deliveryFee)}</dd></div>
+          <div className="flex justify-between"><dt>{order.address.startsWith("Retrait sur place") ? order.zoneName : `Livraison (${order.zoneName})`}</dt><dd>{order.deliveryFee ? formatPrice(order.deliveryFee) : "Gratuit"}</dd></div>
           <div className="flex justify-between border-t border-line pt-2 text-base font-semibold"><dt>Total</dt><dd>{formatPrice(order.total)}</dd></div>
         </dl>
       </section>
 
       <section className="mt-10 grid gap-6 sm:grid-cols-2">
         <div className="card p-5 text-sm">
-          <p className="eyebrow mb-2">Livraison</p>
+          <p className="eyebrow mb-2">{order.address.startsWith("Retrait sur place") ? "Retrait" : "Livraison"}</p>
           <p>{order.firstName} {order.lastName}</p>
           <p>{order.address}</p>
           {order.landmark ? <p className="text-stone">{order.landmark}</p> : null}
-          <p>{order.zoneName}</p>
+          {order.address.startsWith("Retrait sur place") ? null : <p>{order.zoneName}</p>}
         </div>
         <div className="card p-5 text-sm">
           <p className="eyebrow mb-2">Paiement</p>

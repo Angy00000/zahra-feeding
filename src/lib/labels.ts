@@ -2,7 +2,7 @@ export const ORDER_STATUS_LABELS = {
   pending: "En attente",
   paid: "Payée",
   preparing: "En préparation",
-  shipped: "Expédiée",
+  shipped: "En route ou prête",
   delivered: "Livrée",
   cancelled: "Annulée",
 } as const;
